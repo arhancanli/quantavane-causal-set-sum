@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Top}{\mathrm{Top}}\newcommand{\Btm}{\mathrm{Btm}}\newcommand{\Bot}{\mathrm{Low}}
+\newcommand{\cB}{\mathcal B}\newcommand{\cC}{\mathcal C}\newcommand{\cX}{\mathcal X}\newcommand{\cS}{\mathcal S}
+\newcommand{\fs}{\mathfrak s}\newcommand{\eps}{\varepsilon}\newcommand{\op}{\mathrm{op}}
+\newcommand{\Pp}{\mathbf P}\newcommand{\Ez}{E_0^{*}}
+\title{The path sum over all causal sets is smaller than the number of causal sets by a factor $2^{-cn^2}$}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, 22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S=\sum_{j<K}c_jN_j$ be an action of Benincasa--Dowker--Glaser type on partial orders with $n$ elements, where $N_j$ counts
+the pairs $x<y$ with exactly $j$ elements strictly between. We prove that the sum of $e^{ibS}$ over \emph{all} partial orders on $[n]$
+is at most $2^{-cn^2}$ times their number, for an explicit $c>0$ and all sufficiently large $n$, whenever $bc_0\notin2\pi\mathbb Z$. The threshold for $n$ depends on $K$ and $bc_0$ and is not explicit. The same holds for naturally labelled
+orders and for isomorphism classes (unlabelled causal sets). The only result used without proof is the
+container theorem for triangle-free graphs. The theorem compares the sum with the number of orders. It does not show that orders that look like spacetimes dominate the sum.
+\end{abstract}
+
+\section{Result}
+A \emph{partial order} $P$ on a finite set is an irreflexive transitive relation $<$. Write $U(v)=\{w:w>v\}$, $D(v)=\{w:w<v\}$ and
+$I(x,y)=\{z:x<z<y\}$. A \emph{link} (cover) is a pair $x<y$ with $I(x,y)=\emptyset$, and
+$N_j(P)=|\{(x,y):x<y,\ |I(x,y)|=j\}|$. Fix an integer $K\ge1$ and real numbers $c_0,\dots,c_{K-1},c_\infty$, and put
+\begin{equation}\label{S}
+ S(P)=\sum_{j<K}c_jN_j(P)+c_\infty\sum_{j\ge K}N_j(P).
+\end{equation}
+The Benincasa--Dowker--Glaser (BDG) action in $d$ dimensions is, up to a term depending on $n$ only, of this form with $c_\infty=0$ and a
+finite $K=K(d)$ ($K=4$ for $d=4$); in the notation of \cite[(3)]{CCS2}, $|bc_0|=\beta_d(\ell/\ell_p)^{d-2}$.
+Let $\Omega_n$ be the set of partial orders on $[n]=\{1,\dots,n\}$, $\Omega_n^{\rm nat}\subset\Omega_n$ those with $x<_Py\Rightarrow x<y$ as
+integers, and $\Omega_n^{\rm unl}$ the set of isomorphism classes of $n$-element partial orders. For $\Omega\in\{\Omega_n,\Omega_n^{\rm nat},\Omega_n^{\rm unl}\}$ let
+$Z_\Omega(b)=\sum_{P\in\Omega}e^{ibS(P)}$. All logarithms are to base 2 unless written $\ln$.
+
+\begin{theorem}\label{main}
+For every $K$ there is $n_0(K)$ such that for all $n\ge n_0(K)$, all real $b,c_0,\dots,c_{K-1},c_\infty$ and each of the three ensembles $\Omega$,
+\[ |Z_\Omega(b)|\le\Bigl(2^{-9\cdot10^{-30}n^2/K^2}+2\,\bigl|\cos(bc_0/2)\bigr|^{\,n^2/800}\Bigr)\,|\Omega| .\]
+In particular, if $bc_0\notin2\pi\mathbb Z$, then $|Z_\Omega(b)|\le2^{-cn^2}|\Omega|$ for all large $n$, with
+\[c=\min\bigl\{10^{-30}K^{-2},\ 10^{-3}\log(1/|\cos(bc_0/2)|)\bigr\}\]
+(the second term is $+\infty$ if the cosine is $0$).
+\end{theorem}
+
+If $bc_0\in2\pi\mathbb Z$ the links do not contribute to the phase and nothing is claimed. No attempt is made to have a good constant.
+
+\medskip\noindent\textbf{Idea.} In a typical order there is a middle layer $X$ and an upper layer $Y$ such that the links between them are almost free bits:
+switching the link $xm$ on or off changes $N_0$ by one and no other $N_j$ with $j<K$, because every longer interval through $x$ and $m$ already contains many elements. If
+$t$ links are simultaneously free, the sum over the $2^t$ switchings is $2^t|\cos(bc_0/2)|^t$ in modulus. Section~\ref{sw} makes this exact,
+Sections~\ref{str}--\ref{cnt} show that $t\ge n^2/700$ for all but $2^{(1/4-c)n^2}$ orders, and $|\Omega_n|\ge2^{\lfloor n^2/4\rfloor}$ because all subsets of $A\times B$ with
+$|A|=\lfloor n/2\rfloor$, $B=[n]\setminus A$ are partial orders.
+
+\section{The switching lemma}\label{sw}
+Fix $s\ge0$. For a partial order $P$ on $[n]$ let
+\[\Top=\{v:|U(v)|\le s\},\qquad \Bot=[n]\setminus\Top,\qquad \Btm=\{v:|D(v)|\le s\}.\]
+$\Top$ is an up-set and $\Bot$ a down-set. A \emph{split rule} is a function which assigns to the triple $(\Top,P|_{\Top},P|_{\Bot})$ two sets $E_1\subset\Bot$, $E_2\subset\Top$.
+Put $E_0=[n]\setminus(E_1\cup E_2)$. Let $T(P)$ be the set of pairs $(x,m)\in E_1\times E_2$ such that
+\begin{itemize}\itemsep0pt
+\item[(b1)] for every $u<x$ at least $K$ elements $y\in E_0$ satisfy $u<y<m$;
+\item[(b2)] for every $v>m$ at least $K$ elements $y\in E_0$ satisfy $x<y<v$;
+\item[(d)] there is no $y$ with $x<y<m$;
+\item[(e)] $|D(m)\cap E_0|>s$;\qquad (f)\ $|U(x)\cap E_0|>s$.
+\end{itemize}
+
+\begin{lemma}\label{switch}
+Let $F\subset T(P)$ and let $P'=P\,\triangle\,F$ (the relation $x<m$ is reversed for every $(x,m)\in F$: removed if present, added if absent).
+Then $P'$ is a partial order; $\Top,\Btm,P|_{\Top},P|_{\Bot}$ and $T$ are the same for $P$ and $P'$; and
+$S(P')-S(P)=c_0(\#\text{added}-\#\text{removed})$.
+\end{lemma}
+\begin{proof}
+Every switched pair has its lower end in $E_1$ and its upper end in $E_2$; call this ($*$). Hence relations between $y\in E_0$ and anything are not switched, and no
+element is the upper end of one switched pair and the lower end of another. If $(x,m)\in T(P)$ then $m\not<x$, since (b1) with $u=m$ would need $m<y<m$. Write $<'$ for $P'$.
+
+\emph{Transitivity.} Let $a<'b<'c$. (i) If neither $(a,b)$ nor $(b,c)$ is in $F$, then $a<b<c$ in $P$, so $a<c$, and $(a,c)\notin F$ by (d); so $a<'c$.
+(ii) If $(a,b)\in F$, then $b\in E_2$, so $(b,c)\notin F$ and $b<c$ in $P$. By (b2) there is $y$ with $a<y<c$ in $P$. So $a<c$ and, by (d), $(a,c)\notin F$; so $a<'c$.
+(iii) If $(b,c)\in F$, then $b\in E_1$, $(a,b)\notin F$, $a<b$ in $P$, and (b1) gives $y$ with $a<y<c$; conclude as in (ii). As $P'$ is irreflexive, it is a partial order.
+
+\emph{Invariants.} $U(v)$ changes only if $v$ is the lower end $x$ of a pair in $F$; by (f), and since $U(x)\cap E_0$ does not change, $x\notin\Top$ before and after. So $\Top$ is unchanged. In the same way (e) shows
+that $\Btm$ is unchanged. No switched pair lies inside $\Top$ or inside $\Bot$. So the triple, and hence $E_1,E_2,E_0$, are unchanged.
+
+\emph{$T(P)\subset T(P')$.} Let $(x,m)\in T(P)$. The elements $u<x$ are unchanged because $x\in E_1$ is never an upper end; $v>m$ likewise; the elements $y\in E_0$ in (b1), (b2), (e), (f) are unchanged. For (d) suppose $x<'y<'m$.
+If $y\in E_0$, then $x<y<m$ in $P$, a contradiction. If $y\in E_1$, then $x<y$ in $P$, so $y\not<m$ in $P$ and $(y,m)\in F$; (b1) for $(y,m)$ with $u=x$ gives $y'$ with $x<y'<m$ in $P$, a contradiction.
+If $y\in E_2$, then $y<m$ in $P$, so $(x,y)\in F$, and (b2) for $(x,y)$ with $v=m$ gives the same contradiction.
+So $F\subset T(P')$ and $P=P'\triangle F$; exchanging the roles gives $T(P')\subset T(P)$.
+
+\emph{Action.} A pair in $F$ has an empty interval whenever it is a relation, in $P$ and in $P'$, by (d); it contributes $\pm c_0$. Let $(u,v)\notin F$, so $u<v$ iff $u<'v$, and suppose the interval between $u$ and $v$ is not the
+same in $P$ and $P'$, say at the element $y$. Then $(u,y)\in F$ or $(y,v)\in F$. In the first case $y\in E_2$, so $y<v$ in both orders and (b2) for $(u,y)$ gives $K$ elements of $E_0$ between $u$ and $v$; they are there in both orders.
+In the second case (b1) for $(y,v)$ does the same. So the interval has at least $K$ elements in both orders and the contribution of $(u,v)$ to \eqref{S} is $c_\infty$ in both.
+\end{proof}
+
+For a set $\mathcal A\subset[n]\times[n]$ put $T_{\mathcal A}(P)=T(P)\cap\mathcal A$ and $t_{\mathcal A}(P)=|T_{\mathcal A}(P)|$.
+
+\begin{prop}\label{cube}
+Let $\cC\subset\Omega_n$ and $\mathcal A$ be such that $P\in\cC$, $F\subset T_{\mathcal A}(P)$ imply $P\triangle F\in\cC$, and let $\rho:\cC\to\cC$ be a bijection with $S(\rho P)=S(P)$, $|\Top(\rho P)|=|\Btm(P)|$, $|\Btm(\rho P)|=|\Top(P)|$. Then
+\[\Bigl|\sum_{P\in\cC}e^{ibS(P)}\Bigr|\le2\sum_{P\in\cC,\ |\Top(P)|\ge|\Btm(P)|}|\cos(bc_0/2)|^{\,t_{\mathcal A}(P)} .\]
+\end{prop}
+\begin{proof}
+Let $\cC_1=\{P\in\cC:|\Top|\ge|\Btm|\}$, $\cC_2=\{P\in\cC:|\Top|>|\Btm|\}\subset\cC_1$. By $\rho$, the sum over $\cC\setminus\cC_1$ equals the sum over $\cC_2$. By Lemma~\ref{switch} both $\cC_1$ and $\cC_2$ are closed under switching of
+subsets of $T_{\mathcal A}$, and $T_{\mathcal A}$ is constant under it; so each is a disjoint union of cubes $\{P\triangle F:F\subset T_{\mathcal A}(P)\}$. The sum over a cube of dimension $t$ is $e^{ibS(P)}$ times $t$ factors $1+e^{\pm ibc_0}$, of modulus
+$(2|\cos(bc_0/2)|)^t=\sum_{\rm cube}|\cos(bc_0/2)|^t$.
+\end{proof}
+
+\begin{remark}\label{maxfails}
+The simpler version with $s=0$, i.e.\ $E_2$ a set of \emph{maximal} elements, is correct but not sufficient. If $P$ has a greatest and a least element then $|E_2|\le1$ and $t\le n-1$, for $P$ and for the reversed order. The number of such orders is
+$n(n-1)|\Omega_{n-2}|=2^{-n+o(n)}|\Omega_n|$ (from $|\Omega_n|=2^{n^2/4+3n/2+o(n)}$, Kleitman--Rothschild). So with $s=0$ and $\cos(bc_0/2)\ne0$ the right side of Proposition~\ref{cube} is at least $2^{-O(n)}|\Omega_n|$. This is why a threshold $s=\tau n$ and condition (b2) are needed.
+\end{remark}
+
+\section{Structure}\label{str}
+\noindent\textbf{Constants.}
+\[\zeta=\tfrac1{4000},\quad D=2\cdot10^7K,\quad \omega=\tfrac1{4000D},\quad\beta=\tfrac{\omega}{400}=\frac1{3.2\cdot10^{13}K},\quad \tau=18\beta,\quad\delta=\tfrac{\beta^2}{20}.\]
+From now on $s=\tau n$ and $n$ is large in terms of $K$ only. Let $H(p)$ be the binary entropy. We use: $\omega D=\zeta$, $\omega\le\zeta/8$, $K/D\le\zeta/32$, $H(1/D)\le1.3\cdot10^{-6}\le0.01\zeta$; the number of $J\subset[n]$ with $|J|\le n/D$ is at most $2^{H(1/D)n}$;
+and Hoeffding's bound $\Pp(\mathrm{Bin}(N,\frac12)\le N/4)\le e^{-N/8}$.
+
+\begin{theorem}[Containers; Balogh--Morris--Samotij {\cite[Thm 2.1]{BMS}}]\label{cont}
+For each $\eps>0$ there is $C>0$ such that for each $n$ there is a collection $\mathcal G$ of at most $n^{Cn^{3/2}}$ graphs on $[n]$, each with fewer than $\eps n^3$ triangles, such that every triangle-free graph on $[n]$ is contained in some $G\in\mathcal G$.
+\end{theorem}
+
+\begin{lemma}[stability with few triangles]\label{stab}
+Let $G$ be a graph on $n$ vertices with $m\ge1$ edges and $q$ triangles. There is a partition $V=A\cup B$ with at most $\frac{n^2}4-m+\frac{3qn}m$ edges inside $A$ or $B$.
+\end{lemma}
+\begin{proof}
+Write $e(\cdot)$ for the number of edges inside a set and $a(x)=e(N(x))+e(V\setminus N(x))$. Since $\sum_{v\notin N(x)}d(v)=2e(V\setminus N(x))+e(N(x),V\setminus N(x))$ and $m=e(N(x))+e(V\setminus N(x))+e(N(x),V\setminus N(x))$,
+\[a(x)=\sum_{v\notin N(x)}d(v)-m+2e(N(x)).\]
+Choose $x$ with probability $d(x)/2m$. With $w=\sum_{(x,v):xv\in E}d(x)d(v)$ (ordered pairs), the expectation of the first sum is $((2m)^2-w)/2m$. By H\"older,
+$2m=\sum_{(x,v)}(d(x)d(v))^{1/3}d(x)^{-1/3}d(v)^{-1/3}\le w^{1/3}n^{1/3}n^{1/3}$, so $w\ge8m^3/n^2$ and the expectation is at most $2m-4m^2/n^2\le n^2/4$. Finally $\sum_x\frac{d(x)}{2m}2e(N(x))\le\frac nm\sum_xe(N(x))=\frac{3qn}m$.
+\end{proof}
+
+Let $\sigma$ be a linear order of $[n]$, $[n]=A\sqcup B$, and $\mathcal H$ a set of pairs inside $A$ or inside $B$; put $\fs=(\sigma,A,B,\mathcal H)$. We identify $A\times B$ with the set of unordered pairs having one end in each of $A,B$. For $R\subset A\times B$
+let $P(\fs,R)$ be the partial order generated by the edges of $\mathcal H\cup R$, each directed upwards along $\sigma$. The pair $(\fs,R)$ is \emph{valid} if $\mathcal H\cup R$ is exactly the set of links of $P(\fs,R)$. So, if $(\fs,R)$ is valid,
+\begin{equation}\label{V}
+\text{no pair } pq\in R \text{ admits } y \text{ with } p<y<q \text{ in } P(\fs,R).
+\end{equation}
+
+\begin{prop}\label{struct}
+There are a set $\cS_n$ of at most $2^{\delta n^2}$ quadruples $\fs$, all with $(\frac12-\beta)n\le|A|,|B|\le(\frac12+\beta)n$, and a set $\cX^0_n\subset\Omega_n$ of at most $2^{(1/4-\delta/5)n^2}$ orders, such that every $P\in\Omega_n\setminus\cX^0_n$ and every linear extension
+$\sigma$ of $P$ satisfy $P=P(\fs,R)$ for a valid $(\fs,R)$ with $\fs=(\sigma,A,B,\mathcal H)\in\cS_n$.
+\end{prop}
+\begin{proof}
+The graph of links of $P$ is triangle-free (three pairwise comparable elements $a<b<c$ exclude the link $ac$), and with a linear extension it determines $P$. Take $\mathcal G$ from Theorem~\ref{cont} with $\eps=\delta/60$ and for each $P$ a container $G$ of its link graph. Let $\cX_n^0$ be the set of orders
+whose container has fewer than $(\frac14-\frac\delta4)n^2$ edges; $|\cX_n^0|\le n!\,|\mathcal G|\,2^{(1/4-\delta/4)n^2}$. If $e(G)\ge(\frac14-\frac\delta4)n^2\ge n^2/5$, Lemma~\ref{stab} gives a partition $(A,B)$, chosen once for each $G$, with at most $\frac\delta4n^2+15\eps n^2=\frac\delta2n^2$ edges of $G$ inside
+the parts. Then $\frac{n^2}4-(|A|-\frac n2)^2=|A||B|\ge(\frac14-\frac{3\delta}4)n^2$, so $||A|-\frac n2|\le\sqrt\delta\,n\le\beta n$. Let $\mathcal H$ be the set of links of $P$ inside $A$ or $B$ and $R$ the other links. The number of possible $\fs$ is at most $n!\,|\mathcal G|\,2^{\delta n^2/2}\le2^{\delta n^2}$.
+\end{proof}
+
+\noindent\textbf{Regular $R$.} Call $R\subset A\times B$ \emph{regular} if $e_R(A',B')\ge|A'||B'|/4$ for all $A'\subset A$, $B'\subset B$ with $|A'|,|B'|\ge\beta n$. Let $N_R(v)$ be the set of $R$-neighbours of $v$. For a set $Q$ contained in one side ($A$ or $B$) call an element $v$ of the other side
+\emph{$Q$-rich} if $|N_R(v)\cap Q|\ge|Q|/4$. If $R$ is regular:
+
+(R1) if $A'\subset A$, $B'\subset B$ and there is no $R$-edge between them, then $\min(|A'|,|B'|)<\beta n$;
+
+(R2) if $|Q|\ge\beta n$, fewer than $\beta n$ elements of the other side are not $Q$-rich.
+
+\noindent For sets write $Q<Q'$ if every element of $Q$ precedes every element of $Q'$ in $\sigma$.
+
+\begin{lemma}\label{layers}
+Let $\fs\in\cS_n$ be such that there is a regular $R$ with $(\fs,R)$ valid. Then $[n]=L_1\sqcup M\sqcup L_3\sqcup W_0$, where the parts depend on $\fs$ only, $L_1<M<L_3$, the set $M$ is contained in one side, $L_1\cup L_3$ in the other, $|W_0|\le17\beta n$, $|M|\ge(\frac12-14\beta)n$ and $|L_1|+|L_3|\ge(\frac12-6\beta)n$.
+\end{lemma}
+\begin{proof}
+\emph{Claim: there are no $X_1<Y_1<X_2<Y_2$ of size at least $4\beta n$ with $X_1,X_2$ in one side and $Y_1,Y_2$ in the other.} Otherwise let $X_1'$ be the set of $Y_1$-rich elements of $X_1$ and $Y_2'$ the set of $X_2$-rich elements of $Y_2$; by (R2) both have at least $3\beta n$ elements. For $x\in X_1'$, $y\in Y_2'$ the sets
+$N_R(x)\cap Y_1$ and $N_R(y)\cap X_2$ have at least $\beta n$ elements, so by (R1) there is an $R$-edge $y_1x_2$ between them and $x<y_1<x_2<y$. By \eqref{V}, $xy\notin R$. So there is no $R$-edge between $X_1'$ and $Y_2'$, against (R1).
+
+Let $N=\lceil4\beta n\rceil$ and go along $\sigma$. Let $i_1$ be the first position such that $[1,i_1]$ contains $N$ elements of one of the sides; call this side $\alpha$ and the other $\mu$. Let $i_2>i_1$ be the first position such that $(i_1,i_2]$ contains $N$ elements of $\mu$; it exists since $[1,i_1]$ has fewer than $N$ of them and $|\mu|>2N$.
+Let $i_3>i_2$ be the first position such that $(i_2,i_3]$ contains $N$ elements of $\alpha$, and $i_3=n$ if there is none. By the claim $(i_3,n]$ contains fewer than $N$ elements of $\mu$. Put $L_1=\alpha\cap[1,i_2]$, $M=\mu\cap(i_2,i_3]$, $L_3=\alpha\cap(i_3,n]$. The remaining set $W_0$ consists of fewer than $2N$ elements of $\mu$ in $[1,i_2]$, at most $N$ elements
+of $\alpha$ in $(i_2,i_3]$ and fewer than $N$ elements of $\mu$ after $i_3$. The estimates follow from $|\alpha|,|\mu|\ge(\frac12-\beta)n$.
+\end{proof}
+
+\begin{lemma}\label{config}
+Let $(\fs,R)$ be valid, $\fs\in\cS_n$, $R$ regular, $P=P(\fs,R)$ and $|\Top|\ge|\Btm|$. Then $[n]=Z\sqcup X\sqcup Y\sqcup W$, where the parts depend on $\fs$ only, such that
+\begin{itemize}\itemsep0pt
+\item[(C1)] $Z<X<Y$; $X$ is contained in one side and $Z\cup Y$ in the other;
+\item[(C2)] $|X|,|Y|\ge n/5$;
+\item[(C3)] $|W|+|Y\setminus\Top|+|\Top\setminus Y|\le350\beta n$ and $|X\cap\Top|<\beta n$;
+\item[(C4)] $|B'\setminus X|\le\omega n$ and $|X\setminus B'|\le\omega n$, where $B'=\{v\in\Bot:|U(v)\cap\Bot|\le351\beta n\}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{layers}.
+(1) \emph{If $a\in L_3$ is $M$-rich then $a\in\Top$.} Indeed $U(a)\subset L_3\cup W_0$; if $a'\in U(a)\cap L_3$ and $y\in N_R(a)\cap M$ then $y<a<a'$, so $ya'\notin R$ by \eqref{V}; as $|M|/4\ge\beta n$, (R1) gives $|U(a)\cap L_3|<\beta n$, so $|U(a)|\le18\beta n=\tau n$.
+(1$'$) By the reversed argument, every $M$-rich $a\in L_1$ is in $\Btm$. (2) An $M$-rich $a\in L_1$ has $|U(a)|\ge|M|/4>\tau n$, so $a\notin\Top$.
+Hence, by (R2), $|L_3\setminus\Top|<\beta n$, $|L_1\setminus\Btm|<\beta n$ and $|L_1\cap\Top|<\beta n$.
+
+\emph{Case I: $|L_3|>72\beta n$.} An $L_3$-rich $x\in M$ has $|U(x)|\ge|L_3|/4>\tau n$, so $|M\cap\Top|<\beta n$ and $|\Top\setminus L_3|\le19\beta n$. Then $|L_3|\ge|\Top|-19\beta n\ge|\Btm|-19\beta n\ge|L_1|-20\beta n$, so $|L_3|\ge(\frac14-13\beta)n$.
+Put $Z=L_1$, $X=M$, $Y=L_3$, $W=W_0$. Then (C1)--(C3) hold.
+
+\emph{Case II: $|L_3|\le72\beta n$.} Then $|L_1|\ge(\frac12-78\beta)n$ and $|\Top|\ge|\Btm|\ge(\frac12-79\beta)n$. As $\Top\subset L_3\cup(L_1\cap\Top)\cup W_0\cup(M\cap\Top)$, we get $|M\cap\Top|\ge(\frac12-169\beta)n$, and $|M|\le(\frac12+\beta)n$, so $|M\setminus\Top|\le170\beta n$, while $|\Top\setminus M|\le90\beta n$.
+Put $Z=\emptyset$, $X=L_1$, $Y=M$, $W=W_0\cup L_3$, $|W|\le89\beta n$. Then (C1)--(C3) hold.
+
+(C4). Let $x\in X$ be $Y$-rich. If $x'\in U(x)\cap X$ and $y\in N_R(x)\cap Y$ then $x'y\notin R$, since otherwise $x<x'<y$. By (R1) $|U(x)\cap X|<\beta n$. As $U(x)\subset X\cup Y\cup W$, $|U(x)\cap\Bot|<\beta n+|W|+|Y\setminus\Top|\le351\beta n$. So $|X\setminus B'|\le\beta n+|X\cap\Top|<2\beta n$. If $z\in Z$ is $X$-rich then
+$|U(z)\cap\Bot|\ge|X|/4-|X\cap\Top|\ge n/20-\beta n>351\beta n$, so $z\notin B'$. So $|B'\setminus X|\le\beta n+|W|+|Y\setminus\Top|\le351\beta n$. Finally $\omega=400\beta$.
+\end{proof}
+
+\section{The split rule}
+Let $P$ be a partial order on $[n]$ and $B'$ as in (C4); note that $B'$ depends on $(\Top,P|_{\Bot})$ only. A set $\Ez\subset[n]$ is \emph{fair} for $P$ if
+\begin{itemize}\itemsep0pt
+\item[(S0)] $|B'\cap\Ez|,|B'\setminus\Ez|\ge|B'|/4$ and $|\Top\cap\Ez|,|\Top\setminus\Ez|\ge|\Top|/4$;
+\item[(S1)] for every $J\subset\Bot$ with $|J|\le n/D$, the set $W_J=B'\cap\bigcup_{u\in J}U(u)$ satisfies $|W_J|<\zeta n$ or $|W_J\cap\Ez|\ge|W_J|/4$;
+\item[(S2)] for every $J\subset\Top$ with $|J|\le n/D$, the set $W'_J=\Top\cap\bigcup_{v\in J}D(v)$ satisfies $|W'_J|<\zeta n$ or $|W'_J\cap\Ez|\ge|W'_J|/4$.
+\end{itemize}
+$U(u)\cap\Bot$ for $u\in\Bot$ and $D(v)\cap\Top$ for $v\in\Top$ are determined by $P|_{\Bot}$, $P|_{\Top}$; so fairness depends on the triple $(\Top,P|_{\Top},P|_{\Bot})$ only.
+If $|B'|,|\Top|\ge\zeta n$ a fair set exists: a random set fails with probability at most $4e^{-\zeta n/8}+2\cdot2^{0.01\zeta n}e^{-\zeta n/8}<1$.
+\textbf{Rule.} If $|B'|,|\Top|\ge\zeta n$, let $\Ez$ be the first fair set in a fixed list of all subsets of $[n]$ and $E_1=B'\setminus\Ez$, $E_2=\Top\setminus\Ez$; otherwise $E_1=E_2=\emptyset$. This is a split rule. $E_0\supset\Ez\cap(B'\cup\Top)$.
+
+\section{Exceptional events}\label{ev}
+Fix $\fs\in\cS_n$ as in Lemma~\ref{layers} and, for each of the two cases of Lemma~\ref{config} (the case depends on $\fs$ only), the sets $Z,X,Y,W$; assume (C1), (C2). Let $R$ be a uniformly random subset of $A\times B$ and $P=P(\fs,R)$. The sets $N_R(m)\cap X$, $m\in Y$, are independent uniform subsets of $X$,
+the sets $N_R(x)\cap Y$, $x\in X$, are independent uniform subsets of $Y$, and all this is independent of $R\setminus(X\times Y)$. For $u,v\in[n]$ put $S_u=U(u)\cap X$ and $S'_v=D(v)\cap Y$.
+
+\emph{$S_u$ and $S'_v$ are determined by $R\setminus(X\times Y)$}: a chain of edges from $u$ up to $x\in X$ uses only elements not later than $x$, hence no element of $Y$; a chain from $y\in Y$ up to $v$ uses only elements not earlier than $y$, hence no element of $X$.
+
+\begin{itemize}
+\item[$\cB_1$:] $R$ is not regular. $\Pp(\cB_1)\le2^ne^{-\beta^2n^2/8}$.
+\item[$\cB_2$:] There are $Y^*\subset Y$, $|Y^*|\ge\beta n$, and $p:Y^*\to Y$ such that $p(m)$ is before $m$ in $\sigma$ for all $m\in Y^*$, or after $m$ for all $m\in Y^*$, and $|N_R(p(m))\cap X|\ge|X|/4$, $N_R(m)\cap N_R(p(m))\cap X=\emptyset$ for all $m\in Y^*$; or the same with $X$ and $Y$ exchanged.
+
+For given $Y^*,p$ (``before''), reveal the sets $N_R(m)\cap X$ in the order $\sigma$: given the earlier ones, the condition at $m$ has probability at most $2^{-|X|/4}$. So $\Pp(\cB_2)\le4(n+1)^n2^{-\beta n\cdot n/20}$.
+\item[$\cB_3$:] There are $V\subset[n]$, $|V|\le\omega n$, and $S^y\subset X$, $T^y\subset Y$ $(y\in V)$ such that $Q=\bigcup_{y\in V}S^y\times T^y$ has at least $2\omega n^2$ elements and contains no $R$-edge. As $|X|+|Y|\le n$, $\Pp(\cB_3)\le2^n\cdot2^{\omega n\cdot n}\cdot2^{-2\omega n^2}$.
+\item[$\cB_4$:] There are $E\subset X$ and at least $\beta n$ elements $m\in Y$, for each of which there is $J\subset[n]$, $|J|\le n/D$, with
+\begin{equation}\label{b4}
+\Bigl|E\cap\bigcup_{u\in J}S_u\Bigr|\ge\frac{\zeta n}8\quad\text{and}\quad\Bigl|N_R(m)\cap E\cap\bigcup_{u\in J}S_u\Bigr|\le\frac{Kn}D .
+\end{equation}
+Condition on $R\setminus(X\times Y)$; the $S_u$ are then fixed. For fixed $E,m,J$ with the first property the second has probability at most $e^{-\zeta n/64}$, because $Kn/D\le\frac14\cdot\frac{\zeta n}8$. Summing over $J$, a given $m$ has property \eqref{b4} with probability at most $2^{0.01\zeta n}e^{-\zeta n/64}\le2^{-0.0125\zeta n}$,
+independently for different $m$. So $\Pp(\cB_4)\le2^n\cdot2^n\cdot2^{-0.0125\zeta\beta n^2}$.
+\item[$\cB_5$:] The same as $\cB_4$ with $E\subset Y$, elements $x\in X$, and $S'_v$ in place of $S_u$. Same bound.
+\end{itemize}
+Since $\frac18\log e>0.18$, $0.18\beta^2>2\delta=0.1\beta^2$ and $\beta\le\frac1{3.2}10^{-13}$ (so that $\beta/20$, $\omega$, $0.0125\zeta\beta$ exceed $\beta^2$),
+\begin{equation}\label{tot}
+\Pp(\cB_1\cup\dots\cup\cB_5)\le2^{-2\delta n^2}\qquad(n\text{ large in terms of }K).
+\end{equation}
+For $P\in\Omega_n$ let $\sigma_P$ be the identity if $P\in\Omega_n^{\rm nat}$, and otherwise some fixed linear extension. Let $\cX_n$ be the union of $\cX_n^0$ and the set of all $P=P(\fs,R)$ with $(\fs,R)$ the representation of Proposition~\ref{struct} belonging to $\sigma_P$ and $R\in\cB_1\cup\dots\cup\cB_5$ (if $R\notin\cB_1$, Lemma~\ref{layers} applies to $\fs$; the
+other events are used only for those $\fs$ for which (C1), (C2) hold). As $|A||B|\le n^2/4$,
+\begin{equation}\label{X}
+|\cX_n|\le2^{(1/4-\delta/5)n^2}+2^{\delta n^2}\cdot2^{n^2/4}\cdot2^{-2\delta n^2}\le2^{1+(1/4-\delta/5)n^2}.
+\end{equation}
+$\cX_n$ does not depend on $b$ or the $c_j$.
+
+\section{Counting switchable pairs}\label{cnt}
+\begin{prop}\label{count}
+Let $P\in\Omega_n\setminus\cX_n$ and $|\Top|\ge|\Btm|$. Then at least $n^2/700$ pairs of $T(P)$ lie in $X\times Y$; in particular they satisfy $x<_{\sigma_P}m$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{config} applies. Since $|B'|,|\Top|\ge n/5-\omega n\ge\zeta n$, the sets $E_1,E_2$ come from a fair $\Ez$. Let $X^g$ be the set of $Y$-rich elements of $X$, $Y^g$ and $Z^g$ the sets of $X$-rich elements of $Y$ and $Z$; by (R2) each of $X\setminus X^g$, $Y\setminus Y^g$, $Z\setminus Z^g$ has fewer than $\beta n$ elements.
+
+\emph{Step 1 (layers are almost antichains).} Let $Y^\circ$ be the set of $m\in Y$ not comparable to any element of $Y^g\setminus\{m\}$. If $p\in Y^g$, $p<m$ or $p>m$, and $x\in N_R(m)\cap N_R(p)\cap X$, then $x<p<m$ or $x<m<p$, against \eqref{V}. Since $R\notin\cB_2$, fewer than $\beta n$ elements $m$ have such a $p$ below them and fewer than $\beta n$
+above; so $|Y\setminus Y^\circ|<2\beta n$. Likewise $|X\setminus X^\circ|<2\beta n$, where $X^\circ$ is the set of $x\in X$ not comparable to any element of $X^g\setminus\{x\}$.
+Let $X_1=X^\circ\cap E_1$, $Y_1=Y^\circ\cap E_2$. By (S0), (C3), (C4)
+\[|X_1|\ge\frac{|B'|}4-|B'\setminus X|-2\beta n\ge\frac n{20}-1.3\,\omega n,\qquad|Y_1|\ge\frac{|\Top|}4-|\Top\setminus Y|-2\beta n\ge\frac n{20}-1.3\,\omega n,\]
+so $|X_1\times Y_1|\ge(\frac1{400}-0.13\omega)n^2$. We bound the number of pairs $(x,m)\in X_1\times Y_1$ violating each condition.
+
+\emph{Step 2, (d).} Let $x\in X^\circ$, $m\in Y^\circ$, $x<y<m$. Then $y$ lies between $x$ and $m$ in $\sigma$, so $y\in X\cup Y\cup W$; by the definition of $X^\circ,Y^\circ$ in fact $y\in V:=W\cup(X\setminus X^g)\cup(Y\setminus Y^g)$, and $|V|\le352\beta n\le\omega n$. So $(x,m)$ is in
+$Q=\bigcup_{y\in V}(D(y)\cap X)\times(U(y)\cap Y)$, which contains no $R$-edge by \eqref{V}. As $R\notin\cB_3$, $|Q|<2\omega n^2$.
+
+\emph{Step 3, (b1).} Let $x\in X_1$ and $u<x$. Then $u$ is before $x$, so $u\in Z\cup X\cup W$, and if $u\in X$ then $u\notin X^g$. So $u\in Z^g\cup\Lambda$, $\Lambda:=W\cup(X\setminus X^g)\cup(Z\setminus Z^g)$, $|\Lambda|\le\omega n$. Also $u\in\Bot$, since $x\in\Bot$. For $m\in Y$ put
+\[\mathrm{Bad}(m)=\{u\in(Z^g\cup\Lambda)\cap\Bot:\ |U(u)\cap D(m)\cap E_0|<K\}.\]
+If $(x,m)$ violates (b1) then $x\in S_u$ for some $u\in\mathrm{Bad}(m)$. Let $E=E_0\cap X$. Since $R\notin\cB_4$, fewer than $\beta n$ elements $m\in Y$ have property \eqref{b4} for this $E$; let $m$ be another one. We claim
+\begin{equation}\label{claim}
+J\subset\mathrm{Bad}(m),\ |J|\le n/D\ \Longrightarrow\ \Bigl|\bigcup_{u\in J}S_u\Bigr|<(\zeta+\omega)n .
+\end{equation}
+Since $N_R(m)\cap X\subset D(m)$, $|N_R(m)\cap E\cap\bigcup_JS_u|\le\sum_{u\in J}|U(u)\cap D(m)\cap E_0|\le K|J|\le Kn/D$. So the first inequality in \eqref{b4} fails: $|E\cap\bigcup_JS_u|<\zeta n/8$. If $|W_J|\ge\zeta n$ then by (S1) $|W_J\cap\Ez|\ge\zeta n/4$; these elements are in $E_0$, and all but $|B'\setminus X|\le\omega n\le\zeta n/8$ of them are in
+$E\cap\bigcup_JS_u$, a contradiction. So $|W_J|<\zeta n$ and $|\bigcup_JS_u|\le|W_J|+|X\setminus B'|<(\zeta+\omega)n$.
+
+If $u\in Z^g$ then $|S_u|\ge|X|/4\ge n/20>(\zeta+\omega)n$, so \eqref{claim} with $J=\{u\}$ shows $\mathrm{Bad}(m)\subset\Lambda$. Now choose $u_1,u_2,\dots\in\mathrm{Bad}(m)$ successively so that $S_{u_i}$ has at least $D$ elements outside $S_{u_1}\cup\dots\cup S_{u_{i-1}}$, as long as possible. This stops after $k\le n/D$ steps, and each
+other $u\in\mathrm{Bad}(m)$ adds fewer than $D$ new elements to the union. With \eqref{claim}
+\[\Bigl|\bigcup_{u\in\mathrm{Bad}(m)}S_u\Bigr|\le(\zeta+\omega)n+|\Lambda|D\le(\zeta+\omega+\omega D)n .\]
+So at most $(\beta+\zeta+\omega+\omega D)n^2$ pairs of $X_1\times Y_1$ violate (b1).
+
+\emph{Step 4, (b2).} This is the reversed argument. Let $m\in Y_1$, $v>m$. Then $v$ is after $m$, so $v\in Y\cup W$, and $v\in Y$ implies $v\notin Y^g$; so $v\in\Lambda':=W\cup(Y\setminus Y^g)$, $|\Lambda'|\le\omega n$, and $v\in\Top$ since $m\in\Top$. Let $E=E_0\cap Y$ and let $x\in X$ be one of the elements, all but fewer than $\beta n$, that do not have the
+property in $\cB_5$ for $E$. Put $\mathrm{Bad}'(x)=\{v\in\Lambda'\cap\Top:|U(x)\cap D(v)\cap E_0|<K\}$. As $N_R(x)\cap Y\subset U(x)$, the proof of \eqref{claim}, with (S2), $W'_J$, $|\Top\setminus Y|,|Y\setminus\Top|\le\omega n$, gives $|\bigcup_{v\in J}S'_v|<(\zeta+\omega)n$ for $J\subset\mathrm{Bad}'(x)$, $|J|\le n/D$, and the same selection shows that at most
+$(\zeta+\omega+\omega D)n$ elements $m\in Y_1$ are below an element of $\mathrm{Bad}'(x)$. So at most $(\beta+\zeta+\omega+\omega D)n^2$ pairs violate (b2).
+
+\emph{Step 5, (e), (f).} $|E_0\cap X|\ge|\Ez\cap B'|-\omega n\ge\frac n{20}-1.25\,\omega n\ge\beta n$. By (R2) all but fewer than $\beta n$ elements $m\in Y$ satisfy $|D(m)\cap E_0|\ge\frac14|E_0\cap X|>\frac n{100}>\tau n$. The same holds for (f) with $E_0\cap Y$. So at most $2\beta n^2$ pairs violate (e) or (f).
+
+\emph{Sum.} Since $\omega D=\zeta=\frac1{4000}$,
+\[|T(P)\cap(X\times Y)|\ge\Bigl(\frac1{400}-0.13\omega-2\omega-2(\beta+\zeta+\omega+\omega D)-2\beta\Bigr)n^2\ge\Bigl(\frac1{400}-\frac1{1000}-10^{-9}\Bigr)n^2>\frac{n^2}{700}.\qedhere\]
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Let $\theta=|\cos(bc_0/2)|$. Recall $\delta/5=\beta^2/100>9.7\cdot10^{-30}K^{-2}$ and $|\Omega_n|\ge|\Omega_n^{\rm nat}|\ge2^{\lfloor n^2/4\rfloor}$ (for the natural case take $A=\{1,\dots,\lfloor n/2\rfloor\}$ below $B$).
+
+\emph{Labelled orders.} In Proposition~\ref{cube} take $\cC=\Omega_n$, $\mathcal A=[n]^2$, $\rho(P)=P^{\op}$ (the reversed order). By Proposition~\ref{count}
+$|Z|\le2|\cX_n|+2\theta^{n^2/700}|\Omega_n|$, and \eqref{X} gives the theorem.
+
+\emph{Natural labelling.} Take $\cC=\Omega_n^{\rm nat}$, $\mathcal A=\{(i,j):i<j\}$ and $\rho(P)$ the order with $i<_{\rho P}j$ iff $n+1-j<_Pn+1-i$. Only relations $x<m$ with $x<m$ as integers are ever added, so $\cC$ is closed. For $P\in\cC\setminus\cX_n$ we have $\sigma_P=\mathrm{id}$, so the pairs in Proposition~\ref{count} are in $\mathcal A$. Conclude as before.
+
+\emph{Unlabelled orders.} The class of $P$ has $n!/|\mathrm{Aut}P|$ members in $\Omega_n$. Hence, with $\cC_\pi=\{P\in\Omega_n:\pi\in\mathrm{Aut}P\}$ for a permutation $\pi$ of $[n]$,
+\begin{equation}\label{burn}
+Z_{\Omega_n^{\rm unl}}(b)=\frac1{n!}\sum_{P\in\Omega_n}|\mathrm{Aut}P|\,e^{ibS(P)}=\frac1{n!}\sum_\pi\sum_{P\in\cC_\pi}e^{ibS(P)},\qquad|\Omega_n^{\rm unl}|=\frac1{n!}\sum_\pi|\cC_\pi| .
+\end{equation}
+Let $k$ be the number of points moved by $\pi$.
+
+If $k\le10^{-4}n$, take $\cC=\cC_\pi$, $\mathcal A=\mathrm{Fix}(\pi)^2$, $\rho(P)=P^{\op}$. Switching relations between fixed points of $\pi$ keeps $\pi$ an automorphism, so $\cC_\pi$ is closed. At most $kn\le10^{-4}n^2$ pairs of $X\times Y$ are not in $\mathcal A$, and $\frac1{700}-10^{-4}>\frac1{800}$. So
+$|\sum_{\cC_\pi}e^{ibS}|\le2|\cX_n|+2\theta^{n^2/800}|\cC_\pi|$.
+
+If $k>10^{-4}n$, we count $\cC_\pi$. Let $P\in\cC_\pi\setminus\cX_n$, represented by $(\fs,R)$; its link graph $\mathcal H\cup R$ is $\pi$-invariant. Fix $\fs$ and let $O$ be an orbit of $\pi$ on unordered pairs. Either all or none of the pairs of $O$ are links. If $O$ contains a pair inside $A$ or $B$, then $\mathcal H$ decides which; otherwise $O\subset A\times B$ and there are two
+possibilities. So there are at most $2^o$ sets $R$, where $o\le f+\frac12(|A||B|-f)$ and $f$ is the number of pairs in $A\times B$ fixed by $\pi$. With $k_A,k_B$ moved points in $A,B$, the number of pairs in $A\times B$ with a moved end is $k_A|B|+k_B|A|-k_Ak_B\ge\frac12(k_A|B|+k_B|A|)\ge kn/5$, and at most $k/2$ of them are fixed (as swapped pairs).
+So $|A||B|-f\ge kn/6$ and $o\le n^2/4-kn/12$. Hence $|\cC_\pi|\le|\cX_n|+2^{\delta n^2+n^2/4-8\cdot10^{-6}n^2}\le2^{2+(1/4-\delta/5)n^2}$.
+
+Inserting both cases in \eqref{burn}, $|Z_{\Omega_n^{\rm unl}}(b)|\le2^{3+(1/4-\delta/5)n^2}+2\theta^{n^2/800}|\Omega_n^{\rm unl}|$, and $|\Omega_n^{\rm unl}|\ge|\Omega_n|/n!\ge2^{n^2/4-1}/n!$. The factor $n!=2^{O(n\log n)}$ is absorbed since $9.7>9$. \qed
+
+\section{Check on two-layer orders, and scope}
+\begin{prop}
+Let $z=e^{ibc_0}$. The sum over the labelled orders of height at most 2 is exactly
+$\displaystyle\sum_{k=0}^n\binom nk\bigl((1+z)^{n-k}-1\bigr)^k .$ Its modulus is at most $2^{2n}\max(1,(2\theta)^{n^2/4})$ with $\theta=|\cos(bc_0/2)|$.
+\end{prop}
+\begin{proof}
+Such an order is given by the set $B$ of its $k$ non-minimal elements and a non-empty subset of $[n]\setminus B$ below each $m\in B$; all relations are links. For the bound use $|(1+z)^{n-k}-1|\le2\max(1,(2\theta)^{n-k})$, $k(n-k)\le n^2/4$ and $\sum_k\binom nk2^k=3^n$.
+\end{proof}
+Put $z=1$: the count $1,3,13,\dots$ is right for $n=1,2,3$. At $bc_0=\pi$ the sum is $\pm1$. For $\theta>\frac12$ the sum over this class, divided by the size of the class, is at most $\theta^{n^2/4}2^{O(n)}$: the same form as the theorem, with a better constant.
+
+\medskip\noindent\textbf{What the theorem does not say.}
+(1) It compares $|Z|$ with the \emph{number} of orders. The remaining bound $2^{(1/4-c)n^2}$ is still far larger than the number $2^{O(n\log n)}$ of orders obtained from sprinklings in a fixed region of Minkowski space; so it does not show that manifold-like orders dominate the sum.
+(2) $K$ is fixed. The proof covers actions whose coefficients $c_j$ are constant for $j\ge K$. It does not cover the ``smeared'' (intermediate-scale) actions: there all $c_j$ are non-zero and vary, a switch changes longer intervals by one element, and the phase is not exactly additive on cubes. It also does not cover $K$ growing with $n$, since
+$n_0(K)$ is not controlled here (the constants themselves only lose a factor $K^{-2}$).
+The dependence on $K$ is real for this method. Take $n/2K$ minimal elements such that each is below exactly $K$ elements of the middle layer and together they are below all of it. Then (b1) fails for every pair in $X\times Y$. There are $2^{(1/4-1/4K)n^2+o(n^2)}$ such orders, so $c$ cannot be better than of order $1/K$ here.
+(3) $n_0(K)$ is not explicit, because the constant $C(\eps)$ in Theorem~\ref{cont} is not.
+(4) The bound is uniform in $b$ and the $c_j$ for $n\ge n_0(K)$; so it stays non-trivial when $bc_0$ depends on $n$, as long as $n\cdot\mathrm{dist}(bc_0,2\pi\mathbb Z)\to\infty$.
+
+\medskip\noindent\textbf{Relation to earlier work.} Loomis and Carlip \cite{LC} treat the two-level orders. Mathur, Singh and Surya \cite{MSS} treat layered classes with the link action, to leading order. Carlip, Carlip and Surya \cite{CCS1,CCS2} show that for typical $K$-layer orders, $K\ll n$, the BDG action reduces to the link action to leading order; they leave out a class ``of measure
+zero'' and ask about the role of the other orders. The review \cite{C} says the same. The suppression is stated there for couplings satisfying an inequality, in \cite[(5)]{CCS2} $\tan(\phi/2)>(\frac{27}4e^{-1/2}-1)^{1/2}$ with $\phi=\beta_d(\ell/\ell_p)^{d-2}$, which is $|bc_0|$ in the present notation. Under this condition these papers find that the sum over the class itself is superexponentially small. Our bound holds for all orders and for all couplings with $bc_0\notin2\pi\mathbb Z$, but it only compares the sum with the number of orders. The two-layer formula above shows the difference: that sum is small in absolute value only if $\theta<\frac12$.
+In \cite[Sect.~3.4]{MSS} a class of three-layer orders together with many isolated or weakly linked elements is found not to be suppressed for any coupling. This does not contradict Theorem~\ref{main}. In that class the action is constant on each piece, so no phases cancel inside it; switching a link leaves the class. We found no bound for the sum over all orders in these five papers. Nor did web searches on 22 December 2026 find one. One recent text, ``Order, number and selection in four-dimensional causal set cosmology'' (ResearchGate 418088998), could not be opened, so we cannot say whether it is related.
+
+Suppression of the typical orders alone cannot give the theorem. For instance, the orders with a greatest and a least element are a fraction $2^{-n+o(n)}$ of all orders, by Remark~\ref{maxfails}. So one needs an argument for every order outside a set of relative size $2^{-cn^2}$.
+
+\medskip\noindent\textbf{What is checked by computer.} Lemma~\ref{switch} and Proposition~\ref{cube} are formalised in Lean~4 with Mathlib, for every $n$, every $K\ge1$, every threshold $s$ and every split rule (\texttt{QGCaus.switch\_set}, \texttt{QGCaus.cube\_bound}), and so is the resulting exact inequality for the sum over all
+labelled orders (\texttt{QGCaus.orders\_bound}). The proofs use only the three standard axioms of Lean. The counting part, Sections~\ref{str} to~\ref{cnt}, is a proof on paper and is not formalised. In addition, programs tested the lemma on all orders with $n\le5$ and on a sample for $n=6$; versions with one condition removed fail there, as they should.
+The files are at \texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{BMS} J.~Balogh, R.~Morris, W.~Samotij, The method of hypergraph containers, Proc.\ ICM 2018, arXiv:1801.04584, Theorem 2.1.
+\bibitem{KR} D.~J.~Kleitman, B.~L.~Rothschild, Asymptotic enumeration of partial orders on a finite set, Trans.\ Amer.\ Math.\ Soc.\ 205 (1975) 205--220 (used only in Remark~\ref{maxfails}).
+\bibitem{LC} S.~Loomis, S.~Carlip, Suppression of non-manifold-like sets in the causal set path integral, arXiv:1709.00064.
+\bibitem{MSS} A.~Mathur, A.~A.~Singh, S.~Surya, Entropy and the link action in the causal set path-sum, arXiv:2009.07623.
+\bibitem{CCS1} P.~Carlip, S.~Carlip, S.~Surya, Path integral suppression of badly behaved causal sets, arXiv:2209.00327.
+\bibitem{CCS2} P.~Carlip, S.~Carlip, S.~Surya, The Einstein--Hilbert action for entropically dominant causal sets, arXiv:2311.18238.
+\bibitem{C} S.~Carlip, Causal sets and an emerging continuum, arXiv:2405.14059.
+\end{thebibliography}
+\end{document}

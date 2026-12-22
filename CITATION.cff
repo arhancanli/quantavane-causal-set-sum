@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this proof or the files, please cite them as below."
+type: article
+title: "The path sum over all causal sets is smaller than the number of causal sets by a factor 2^(-c n^2)"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-22
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-causal-set-sum"

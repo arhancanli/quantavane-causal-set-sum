@@ -1,0 +1,21 @@
+n 4 orders 219 starting points 219
+constant split n 4 K 1 cases 876 with t>0 298 VIOLATIONS 0 | control without (b2): 569
+constant split n 4 K 2 cases 219 with t>0 42 VIOLATIONS 0 | control without (b2): 41
+threshold rule n 4 s 0 with t>0 24 VIOLATIONS 0
+threshold rule n 4 s 1 with t>0 0 VIOLATIONS 0
+n 4 b c0 3.14 |Z| 61.0000 <= bound 195.0 <= 219 ; height<=2 part 1.000000 formula 1.000000
+n 4 b c0 2.00 |Z| 93.2266 <= bound 208.0 <= 219 ; height<=2 part 19.478030 formula 19.478030
+n 4 b c0 0.70 |Z| 193.3223 <= bound 217.5 <= 219 ; height<=2 part 73.047650 formula 73.047650
+n 5 orders 4231 starting points 4231
+constant split n 5 K 1 cases 16924 with t>0 4982 VIOLATIONS 0 | control without (b2): 10815
+constant split n 5 K 2 cases 4231 with t>0 594 VIOLATIONS 0 | control without (b2): 789
+threshold rule n 5 s 0 with t>0 880 VIOLATIONS 0
+threshold rule n 5 s 1 with t>0 0 VIOLATIONS 0
+n 5 b c0 3.14 |Z| 511.0000 <= bound 3351.0 <= 4231 ; height<=2 part 1.000000 formula 1.000000
+n 5 b c0 2.00 |Z| 1168.4917 <= bound 3786.7 <= 4231 ; height<=2 part 77.074282 formula 77.074282
+n 5 b c0 0.70 |Z| 3534.1465 <= bound 4168.5 <= 4231 ; height<=2 part 637.566016 formula 637.566016
+n 6 orders 130023 starting points 6502
+constant split n 6 K 1 cases 26008 with t>0 6961 VIOLATIONS 0 | control without (b2): not run
+constant split n 6 K 2 cases 6502 with t>0 723 VIOLATIONS 0 | control without (b2): not run
+threshold rule n 6 s 0 with t>0 1919 VIOLATIONS 0
+threshold rule n 6 s 1 with t>0 277 VIOLATIONS 0
