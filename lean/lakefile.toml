@@ -9,4 +9,4 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "QGCaus"
-roots = ["QGCausAvg", "QGCausSwitch", "QGCausCube"]
+roots = ["QGCFAsymp", "QGCFConfig", "QGCFCor", "QGCFCount", "QGCFCube", "QGCFEv1", "QGCFEv2", "QGCFEv3", "QGCFEv4", "QGCFEvents", "QGCFFair", "QGCFFinal", "QGCFFinalU", "QGCFLayers", "QGCFLinks", "QGCFReg", "QGCFRows", "QGCFStab", "QGCFStep1", "QGCFStep2", "QGCFStep3", "QGCFStep4", "QGCFStep5", "QGCFStruct", "QGCFStructU", "QGCFTail", "QGCFTools", "QGCFUnl", "QGCausAvg", "QGCausCube", "QGCausDefs", "QGCausNat", "QGCausSwitch", "QGCausTest"]
