@@ -13,7 +13,7 @@
 \newcommand{\Pp}{\mathbf P}\newcommand{\Ez}{E_0^{*}}
 \title{The path sum over all causal sets is smaller than the number of causal sets by a factor $2^{-cn^2}$}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, 22 December 2026}
+\date{Preprint, version 2.0, 22 December 2026}
 \begin{document}
 \maketitle
 
@@ -21,8 +21,8 @@
 Let $S=\sum_{j<K}c_jN_j$ be an action of Benincasa--Dowker--Glaser type on partial orders with $n$ elements, where $N_j$ counts
 the pairs $x<y$ with exactly $j$ elements strictly between. We prove that the sum of $e^{ibS}$ over \emph{all} partial orders on $[n]$
 is at most $2^{-cn^2}$ times their number, for an explicit $c>0$ and all sufficiently large $n$, whenever $bc_0\notin2\pi\mathbb Z$. The threshold for $n$ depends on $K$ and $bc_0$ and is not explicit. The same holds for naturally labelled
-orders and for isomorphism classes (unlabelled causal sets). The only result used without proof is the
-container theorem for triangle-free graphs. The theorem compares the sum with the number of orders. It does not show that orders that look like spacetimes dominate the sum.
+orders and for isomorphism classes (unlabelled causal sets). The theorem is proved in Lean~4, without any hypothesis.
+ The theorem compares the sum with the number of orders. It does not show that orders that look like spacetimes dominate the sum.
 \end{abstract}
 
 \section{Result}
@@ -320,15 +320,23 @@ In \cite[Sect.~3.4]{MSS} a class of three-layer orders together with many isolat
 
 Suppression of the typical orders alone cannot give the theorem. For instance, the orders with a greatest and a least element are a fraction $2^{-n+o(n)}$ of all orders, by Remark~\ref{maxfails}. So one needs an argument for every order outside a set of relative size $2^{-cn^2}$.
 
-\medskip\noindent\textbf{What is checked by computer.} Lemma~\ref{switch} and Proposition~\ref{cube} are formalised in Lean~4 with Mathlib, for every $n$, every $K\ge1$, every threshold $s$ and every split rule (\texttt{QGCaus.switch\_set}, \texttt{QGCaus.cube\_bound}), and so is the resulting exact inequality for the sum over all
-labelled orders (\texttt{QGCaus.orders\_bound}). The proofs use only the three standard axioms of Lean. The counting part, Sections~\ref{str} to~\ref{cnt}, is a proof on paper and is not formalised. In addition, programs tested the lemma on all orders with $n\le5$ and on a sample for $n=6$; versions with one condition removed fail there, as they should.
-The files are at \texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
+\section{Formal proof}\label{lean}
+Theorem~\ref{main} is formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib, for the three ensembles and with the constants stated there. The names are \texttt{QGCF.path\_sum\_le'} (labelled and natural), \texttt{QGCF.path\_sum\_unl\_le'} (isomorphism classes) and
+\texttt{QGCF.path\_sum\_small'} (the second statement of the theorem). They have no hypothesis except $K\ge1$, and they use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The switching lemma is \texttt{QGCaus.switch\_set} and Proposition~\ref{cube} is \texttt{QGCaus.cube\_bound}.
+
+The formal proof follows the text, with a few changes that make it shorter. The most important one concerns Theorem~\ref{cont}. Its full strength is not needed: it is enough that for every $\eps>0$ and all large $n$ some family of at most $2^{\eps n^2}$ graphs, each with fewer than $\eps n^3$ triangles, covers all triangle-free graphs.
+This weaker statement goes back to Erd\H{o}s, Frankl and R\"odl \cite{EFR}. It is proved in Lean from Szemer\'edi's regularity lemma and the triangle counting lemma, which are in Mathlib (\texttt{QGCF.weak\_container}). So the formal proof does not rest on any result that is quoted without proof. A version that takes Theorem~\ref{cont} as a hypothesis is included too.
+In Lemma~\ref{stab} the vertex is chosen uniformly, and Hoeffding's bound is replaced by a weighted count; no constant gets worse.
+
+What a reader still has to check is that the definitions in the file \texttt{QGCausDefs.lean} (partial orders, the action, isomorphism classes) are the intended ones. In addition, programs tested the switching lemma on all orders with $n\le5$ and on a sample for $n=6$; versions with one condition removed fail there, as they should.
+The files, and a public log of a build from the sources with a replay through Lean's kernel, are at \texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
 
 \begin{thebibliography}{9}\itemsep0pt
 \bibitem{BMS} J.~Balogh, R.~Morris, W.~Samotij, The method of hypergraph containers, Proc.\ ICM 2018, arXiv:1801.04584, Theorem 2.1.
+\bibitem{EFR} P.~Erd\H{o}s, P.~Frankl, V.~R\"odl, The asymptotic number of graphs not containing a fixed subgraph and a problem for hypergraphs having no exponent, Graphs Combin.\ 2 (1986) 113--121.
 \bibitem{KR} D.~J.~Kleitman, B.~L.~Rothschild, Asymptotic enumeration of partial orders on a finite set, Trans.\ Amer.\ Math.\ Soc.\ 205 (1975) 205--220 (used only in Remark~\ref{maxfails}).
 \bibitem{LC} S.~Loomis, S.~Carlip, Suppression of non-manifold-like sets in the causal set path integral, arXiv:1709.00064.
 \bibitem{MSS} A.~Mathur, A.~A.~Singh, S.~Surya, Entropy and the link action in the causal set path-sum, arXiv:2009.07623.

@@ -1,6 +1,6 @@
 # The path sum over all causal sets is smaller than their number by a factor 2^(-c n²)
 
-**Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Proved in Lean 4. Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum over all of them, weighted by exp(i S) with the Benincasa-Dowker-Glaser action S. Almost all
 large partial orders look nothing like a spacetime. The question is whether their contributions cancel.
@@ -20,18 +20,26 @@ sum over all orders. If you know one, please open an issue and it will be credit
 In a typical order there is a middle layer and an upper layer, and most links between them can be switched on or off without changing anything else in the action. Each such switch multiplies the sum by (1 + e^(i b c₀))/2, which is smaller
 than 1 in size. The *switching lemma* says exactly when a link can be switched, and it holds for every n. The rest of the proof shows that all but a fraction 2^(-c n²) of all orders have at least n²/700 such links.
 
-## What is checked by computer
-| Part | Status |
-|---|---|
-| Switching lemma, cube bound, exact inequality for the sum over all orders | proved in Lean 4, standard axioms only (`lean/`) |
-| Counting of switchable links | proof on paper, read twice inside the project; not in Lean |
-| Container theorem for triangle-free graphs (Balogh, Morris, Samotij, 1801.04584, Theorem 2.1) | quoted |
-| Brute-force test of the lemma, n ≤ 5 and a sample for n = 6, with controls that must fail | `tests/` |
+## The proof is checked by Lean
+The whole theorem is proved in Lean 4 with Mathlib, for labelled, naturally labelled and unlabelled causal sets, with the constants of the paper. It has no hypothesis except K ≥ 1, no gaps, and it uses only the three
+standard axioms of Lean.
 
+| Statement | Lean name |
+|---|---|
+| Switching lemma; exact cancellation bound | `QGCaus.switch_set`; `QGCaus.cube_bound` |
+| Few graphs cover all triangle-free graphs (from Szemerédi's regularity lemma) | `QGCF.weak_container` |
+| Theorem 1, labelled and natural orders | `QGCF.path_sum_le'` |
+| Theorem 1, unlabelled orders | `QGCF.path_sum_unl_le'` |
+| Theorem 1, the form 2^(-c n²) | `QGCF.path_sum_small'` |
+
+[The workflow "Lean proof"](https://github.com/arhancanli/quantavane-causal-set-sum/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine, searches for gaps, prints the axioms and replays the files through Lean's
+kernel. To do it yourself (needs [elan](https://github.com/leanprover/elan)):
 ```sh
-cd lean && lake exe cache get && lake build      # needs elan; downloads Mathlib
-cd tests && python3 switch_test.py 5             # a second
+cd lean && lake exe cache get && lake build && lake env lean Statements.lean
 ```
+What Lean cannot check is whether the definitions say what they should. They are short: see `lean/QGCausDefs.lean` for orders and the action, and `unl` in `lean/QGCFUnl.lean` for isomorphism classes.
+
+`tests/` has a brute-force test of the switching lemma for n ≤ 5 and a sample for n = 6, with controls that must fail: `python3 tests/switch_test.py 5`.
 
 ## Use of AI
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the Lean files, the programs, the literature search, the internal checks and the text. The author takes responsibility for the

@@ -2,7 +2,7 @@ import QGCausDefs
 import QGCausCube
 import Mathlib.Order.Fin.Basic
 
-/-! # Section 2: the cube bound, from the other lane (`../lean/QGCausSwitch.lean`, `../lean/QGCausCube.lean`):
+/-! # Section 2: the cube bound, from `QGCausSwitch.lean` and `QGCausCube.lean`:
 `QGCaus.orders_bound`, `QGCaus.cube_bound_rev`, `QGCaus.switch_set` -/
 
 namespace QGCF
