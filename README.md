@@ -1,6 +1,6 @@
 # The path sum over all causal sets is smaller than their number by a factor 2^(-c n²)
 
-**Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 2.1, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Proved in Lean 4. Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum over all of them, weighted by exp(i S) with the Benincasa-Dowker-Glaser action S. Almost all
 large partial orders look nothing like a spacetime. The question is whether their contributions cancel.
@@ -13,8 +13,11 @@ The proof needs no "typical" order, no saddle point and no leading-order approxi
 **What it does not say.** It compares the sum with the number of orders. It does not show that spacetime-like orders dominate: what is left is still far larger than the number of those. The constant c is tiny
 and the threshold for n is not explicit. Smeared (intermediate-scale) actions are not covered.
 
-**Earlier work.** Loomis and Carlip (1709.00064), Mathur, Singh and Surya (2009.07623), and Carlip, Carlip and Surya (2209.00327, 2311.18238) showed suppression for two-level and typical layered orders. We found no earlier bound for the
-sum over all orders. If you know one, please open an issue and it will be credited.
+**Earlier work.** Loomis and Carlip (1709.00064), Mathur, Singh and Surya (2009.07623), and Carlip, Carlip and Surya (2209.00327, 2311.18238) showed suppression for two-level and typical layered orders, to leading order.
+Four preprints on Zenodo, all older than the first version of this paper, study exact sums over classes of layered orders; none treats the sum over all orders. S. Kaneko ([7 October 2026](https://doi.org/10.5281/zenodo.23128024)) finds a class of three-layer orders whose sum with the link action grows like exp(0.049 n²) at a coupling where the leading-order estimates predict suppression. An anonymous preprint ([2 December 2026](https://doi.org/10.5281/zenodo.24751936)) shows for two-layer orders that the exact sums do not follow the leading-order estimate; with each isomorphism class counted once, the sum is exponentially large in n² at phase π per link, and for infinitely many n on a set of couplings of positive measure in the window where suppression was predicted. D. Rozhkov ([6 December 2026](https://doi.org/10.5281/zenodo.24890587)) and D. V. Vi ([14 December 2026](https://doi.org/10.5281/zenodo.25191827)) study three-layer orders with the full action in d = 4. Vi's Theorem 3 has the same rate as our theorem, for one class of orders. Kaneko's Proposition 1 is the exact formula for the sum over labelled two-layer orders that our paper uses as a check. We found these works on 23 December 2026, after version 2.0 was public.
+We found no earlier bound for the sum over all orders. If you know one, please open an issue and it will be credited.
+
+**Version 2.1** adds this credit. The theorem, the proof and the Lean files are unchanged.
 
 ## The idea
 In a typical order there is a middle layer and an upper layer, and most links between them can be switched on or off without changing anything else in the action. Each such switch multiplies the sum by (1 + e^(i b c₀))/2, which is smaller

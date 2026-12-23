@@ -13,7 +13,7 @@
 \newcommand{\Pp}{\mathbf P}\newcommand{\Ez}{E_0^{*}}
 \title{The path sum over all causal sets is smaller than the number of causal sets by a factor $2^{-cn^2}$}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.0, 22 December 2026}
+\date{Preprint, version 2.1, 23 December 2026}
 \begin{document}
 \maketitle
 
@@ -297,7 +297,8 @@ So $|A||B|-f\ge kn/6$ and $o\le n^2/4-kn/12$. Hence $|\cC_\pi|\le|\cX_n|+2^{\del
 Inserting both cases in \eqref{burn}, $|Z_{\Omega_n^{\rm unl}}(b)|\le2^{3+(1/4-\delta/5)n^2}+2\theta^{n^2/800}|\Omega_n^{\rm unl}|$, and $|\Omega_n^{\rm unl}|\ge|\Omega_n|/n!\ge2^{n^2/4-1}/n!$. The factor $n!=2^{O(n\log n)}$ is absorbed since $9.7>9$. \qed
 
 \section{Check on two-layer orders, and scope}
-\begin{prop}
+The exact formula in the following proposition is not new. S.~Kaneko \cite[Proposition~1]{Kan} had it on 7 October 2026, with the value at the phase $\pi$, and it is also in \cite[eq.~(5)]{An}, with the bound $3^n$ for $\theta\le\frac12$. Versions 1.0 to 2.0 of this paper did not say so.
+\begin{prop}[{the formula: S.~Kaneko \cite[Proposition~1]{Kan}}]
 Let $z=e^{ibc_0}$. The sum over the labelled orders of height at most 2 is exactly
 $\displaystyle\sum_{k=0}^n\binom nk\bigl((1+z)^{n-k}-1\bigr)^k .$ Its modulus is at most $2^{2n}\max(1,(2\theta)^{n^2/4})$ with $\theta=|\cos(bc_0/2)|$.
 \end{prop}
@@ -315,8 +316,21 @@ The dependence on $K$ is real for this method. Take $n/2K$ minimal elements such
 (4) The bound is uniform in $b$ and the $c_j$ for $n\ge n_0(K)$; so it stays non-trivial when $bc_0$ depends on $n$, as long as $n\cdot\mathrm{dist}(bc_0,2\pi\mathbb Z)\to\infty$.
 
 \medskip\noindent\textbf{Relation to earlier work.} Loomis and Carlip \cite{LC} treat the two-level orders. Mathur, Singh and Surya \cite{MSS} treat layered classes with the link action, to leading order. Carlip, Carlip and Surya \cite{CCS1,CCS2} show that for typical $K$-layer orders, $K\ll n$, the BDG action reduces to the link action to leading order; they leave out a class ``of measure
-zero'' and ask about the role of the other orders. The review \cite{C} says the same. The suppression is stated there for couplings satisfying an inequality, in \cite[(5)]{CCS2} $\tan(\phi/2)>(\frac{27}4e^{-1/2}-1)^{1/2}$ with $\phi=\beta_d(\ell/\ell_p)^{d-2}$, which is $|bc_0|$ in the present notation. Under this condition these papers find that the sum over the class itself is superexponentially small. Our bound holds for all orders and for all couplings with $bc_0\notin2\pi\mathbb Z$, but it only compares the sum with the number of orders. The two-layer formula above shows the difference: that sum is small in absolute value only if $\theta<\frac12$.
+zero'' and ask about the role of the other orders. The review \cite{C} says the same. The suppression is stated there for couplings satisfying an inequality, in \cite[(5)]{CCS2} $\tan(\phi/2)>(\frac{27}4e^{-1/2}-1)^{1/2}$ with $\phi=\beta_d(\ell/\ell_p)^{d-2}$, which is $|bc_0|$ in the present notation. Under this condition these papers find that the sum over the class itself is superexponentially small. Our bound holds for all orders and for all couplings with $bc_0\notin2\pi\mathbb Z$, but it only compares the sum with the number of orders. The two-layer formula above shows the difference: divided by the size of the class that sum is small for every $\theta<1$, while its modulus is known to be at most $2^{2n}$ only for $\theta\le\frac12$.
 In \cite[Sect.~3.4]{MSS} a class of three-layer orders together with many isolated or weakly linked elements is found not to be suppressed for any coupling. This does not contradict Theorem~\ref{main}. In that class the action is constant on each piece, so no phases cancel inside it; switching a link leaves the class. We found no bound for the sum over all orders in these five papers. Nor did web searches on 22 December 2026 find one. One recent text, ``Order, number and selection in four-dimensional causal set cosmology'' (ResearchGate 418088998), could not be opened, so we cannot say whether it is related.
+
+\medskip\noindent\textbf{Preprints on classes of layered orders.} Four preprints on Zenodo, all older than the first version of this paper, study exact sums over classes of layered orders in place of leading-order estimates. None of them treats the sum over all orders. We found them on 23 December 2026, after version 2.0 of this paper was public. We compared the statements and did not check the proofs.
+
+S.~Kaneko \cite{Kan} (7 October 2026) finds a class of three-layer orders, with $e^{(\ln2/8)n^2+O(n\ln n)}$ members, whose sum with the link action is $e^{0.049n^2+O(n\ln n)}$ at the phase $2.6$ per link, where the leading-order estimates predict suppression.
+
+An anonymous preprint \cite{An} (2 December 2026) treats the two-layer orders. If each isomorphism class is counted once, the sum is $e^{(\ln2/8)n^2+O(n\ln n)}$ at the phase $\pi$ per link, and in the window of couplings of \cite{LC} it is exponentially large in $n^2$ for infinitely many $n$ on a set of couplings of positive measure. The sum over labelled two-layer orders is there neither exponentially large nor exponentially small in $n^2$, except on a set of couplings of dimension zero. So neither sum follows the leading-order estimate.
+
+D.~Rozhkov \cite{Roz} (6 December 2026) studies three-layer orders with $m$, $2m$ and $m$ elements in the layers and the full action in $d=4$. At every fixed phase per link outside $2\pi\mathbb Z$ the sum divided by the number of orders tends to zero; at the phase $\pi$ the sum itself grows at least exponentially along two sequences of sizes.
+
+D.~V.~Vi \cite{Vi} (14 December 2026) takes three fixed layers with $\frac n4$, $\frac n2$, $\frac n4$ elements and the full action in $d=4$. For each phase per link in $(\frac{2\pi}3,\frac{4\pi}3)$ the sum is at most $e^{-cn^2}$ times the number of configurations.
+
+The statements closest to Theorem~\ref{main} are \cite[Theorem~3]{Vi}, which has the same rate $n^2$ for one class of orders and one action, and the relative bound of \cite{Roz} for a similar class, with an error term that is exponentially small in $n$. Both are earlier than Theorem~\ref{main}. Theorem~\ref{main} covers the sum over all orders, for the three ensembles, every action of the form (\ref{S}) and every $bc_0\notin2\pi\mathbb Z$.
+The large sums in \cite{Kan} and \cite{An} do not contradict it, because it compares the sum with the number of orders. They do show that the exact sums over such classes can be much larger than the leading-order estimates quoted above.
 
 Suppression of the typical orders alone cannot give the theorem. For instance, the orders with a greatest and a least element are a fraction $2^{-n+o(n)}$ of all orders, by Remark~\ref{maxfails}. So one needs an argument for every order outside a set of relative size $2^{-cn^2}$.
 
@@ -329,7 +343,7 @@ This weaker statement goes back to Erd\H{o}s, Frankl and R\"odl \cite{EFR}. It i
 In Lemma~\ref{stab} the vertex is chosen uniformly, and Hoeffding's bound is replaced by a weighted count; no constant gets worse.
 
 What a reader still has to check is that the definitions in the file \texttt{QGCausDefs.lean} (partial orders, the action, isomorphism classes) are the intended ones. In addition, programs tested the switching lemma on all orders with $n\le5$ and on a sample for $n=6$; versions with one condition removed fail there, as they should.
-The files, and a public log of a build from the sources with a replay through Lean's kernel, are at \texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
+The files, and a public log of a build from the sources with a replay through Lean's kernel, are at\hfill\break\texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
@@ -343,5 +357,9 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{CCS1} P.~Carlip, S.~Carlip, S.~Surya, Path integral suppression of badly behaved causal sets, arXiv:2209.00327.
 \bibitem{CCS2} P.~Carlip, S.~Carlip, S.~Surya, The Einstein--Hilbert action for entropically dominant causal sets, arXiv:2311.18238.
 \bibitem{C} S.~Carlip, Causal sets and an emerging continuum, arXiv:2405.14059.
+\bibitem{Kan} S.~Kaneko, Incomplete phase cancellation in the causal set path sum over layered orders, preprint, Zenodo, 7 October 2026, doi:10.5281/zenodo.23128024.
+\bibitem{An} Anonymous, Exact two-level causal-set path sums and the leading-entropy suppression estimate, preprint, Zenodo, 2 December 2026, doi:10.5281/zenodo.24751936.
+\bibitem{Roz} D.~Rozhkov, Coherence and nonvanishing of three-layer causal-set path sums with the local four-dimensional BDG action, preprint, Zenodo, 6 December 2026, doi:10.5281/zenodo.24890587.
+\bibitem{Vi} D.~V.~Vi, The Kleitman--Rothschild causal face complex, non-Gaussian BDG interference preservation, and four analytical no-go theorems closing static uniform-counting phase sums, preprint, Zenodo, 14 December 2026, doi:10.5281/zenodo.25191827.
 \end{thebibliography}
 \end{document}
